@@ -69,7 +69,7 @@ website:
       contents:
         - reference/index.qmd
         - reference/data_import.qmd
-        - reference/other.qmd
+        - reference/visualise.qmd
         - reference/models.qmd
         - reference/add-column.qmd
         - reference/barchart.qmd

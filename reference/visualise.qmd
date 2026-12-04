@@ -1,0 +1,25 @@
+---
+title: "Visualise"
+format: html
+toc: true
+page-layout: article
+sidebar: reference
+--- 
+
+## Visualisation nodes
+The **Visualise** toolbar group contains nodes for creating charts and plots to explore and display your data.
+
+### [Scatterplot](scatterplot.qmd)
+The **Scatterplot** node creates scatter plots using `ggplot2` to help you visualise relationships between two variables in your data. You can optionally colour points by a grouping variable and add fitted lines (linear, LOESS, or GLM).
+
+### [Histogram](histogram.qmd)
+The **Histogram** node creates histograms using `ggplot2` to help you visualise the distribution of a single variable in your data. You can optionally fill bars by a grouping variable and adjust the number of bins.
+
+### [Density](density.qmd)
+The **Density** node creates density plots using `ggplot2` to help you visualise the distribution of a single variable in your data. Unlike a histogram, a density plot shows a smooth continuous curve estimated from the data, with adjustable bandwidth smoothing.
+
+### [Boxplot](boxplot.qmd)
+The **Boxplot** node creates box-and-whisker plots using `ggplot2` to help you compare the distribution of a numeric variable across groups. You can optionally overlay jittered data points and fill boxes by a second grouping variable.
+
+### [Barchart](barchart.qmd)
+The **Barchart** node creates bar charts using `ggplot2` to compare values across categories. It uses `stat = "identity"` so bars represent actual values, and optionally groups bars by a fill variable with adjustable error bars.

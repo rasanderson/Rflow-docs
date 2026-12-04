@@ -24,7 +24,7 @@ export default defineConfig({
     },
     {
       name: 'chromium',
-      testMatch: '**/tutorial*.screenshots.spec.ts',
+      testMatch: ['**/interface.screenshots.spec.ts', '**/tutorial*.screenshots.spec.ts'],
       dependencies: ['setup'],
       use: {
         ...devices['Desktop Chrome'],

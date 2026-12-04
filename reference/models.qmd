@@ -9,7 +9,7 @@ sidebar: models
 ## Model nodes
 Nodes grouped under the "Models" category range from simple calculations of means, standard deviations or standard errors, through to linear models and generalised linear models. Other nodes allow you to check the assumptions of your models and make predictions.
 
-### [Mean / SD node](mean-stats.qmd)
+### [Mean / SD / SE node](mean-stats.qmd)
 Uses the conventional "Response ~ Explanatory variable(s)" approach to calculate means, SD, SE, number of variables etc. Output is a data frame which can be used in subsequent nodes.
 
 ### [Linear model node](linear-model.qmd)

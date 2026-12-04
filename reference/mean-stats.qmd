@@ -1,5 +1,5 @@
 ---
-title: Mean / SD
+title: Mean / SD / SE
 slug: mean-stats
 category: nodes
 nodeType: meanStats
@@ -11,9 +11,9 @@ tags:
   - descriptive
 ---
 
-# Mean / SD
+# Mean / SD / SE
 
-The **Mean / SD** node calculates descriptive statistics — mean, standard deviation, variance, count, and standard error — grouped by one or more explanatory variables.
+The **Mean / SD / SE** node calculates descriptive statistics — mean, standard deviation, variance, count, and standard error — grouped by one or more explanatory variables.
 
 ## What it does
 

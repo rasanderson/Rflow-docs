@@ -60,5 +60,5 @@ summary(my_data)
 
 - This is a great first step after loading data — it quickly reveals the range, central tendency, and distribution of your variables
 - Look for unexpected `NA` values in the summary, which may indicate missing data
-- For more targeted statistics, use the Mean / SD node with a formula
+- For more targeted statistics, use the Mean / SD / SE node with a formula
 - The five-number summary (min, $Q_1$, median, $Q_3$, max) is the basis of a box plot

@@ -23,7 +23,7 @@ You can see that the project is very simple with just four nodes:
 
 * Input CSV - imports the data from the CSV file
 * Boxplot - creates a boxplot of the data
-* Mean / SD - calculates the mean and standard deviation, standard error of the data grouped by site and transect
+* Mean / SD / SE - calculates the mean and standard deviation, standard error of the data grouped by site and transect
 * Bar chart - creates a bar chart of the abundance data grouped by site and transect, with error bars showing the standard error of the mean.
 
 # Step 2: Import the data

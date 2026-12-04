@@ -3,7 +3,7 @@ title: Mean / SD / SE
 slug: mean-stats
 category: nodes
 nodeType: meanStats
-summary: Calculate mean and standard deviation for selected columns.
+summary: Calculate means, SD, SE and other statistics for selected columns.
 tags:
   - statistics
   - mean

@@ -38,26 +38,30 @@ Click on the **Open** button on your testproject card to open the Rflow workflow
 
 ![](figs/interface_rflow_workflow_editor.png){width=100% fig-align="center"}
 
+This screenshot shows an older toolbar layout; the current dropdowns are described below.
+
 This is the main Rflow workflow editor interface. The workflow editor is where you will create and manage your data analysis workflows. The main components of the workflow editor are:
 
 ## Toolbar
-Allows you to select Rflow workflow nodes from dropdown menus. These are grouped into:
+Select Rflow workflow nodes from these dropdown menus, in order:
 
-### Data import / export nodes
-You will typically start your workflow with a data import node, which allows you to import data from a CSV file. If you Clone an existing Rflow project, you may find that the data has already been imported. **Note** : if you attempt to re-run a data import node it will expect to have access to the original CSV file.
+### Data
+Import and export CSV files, add columns, convert columns to factors, use the calculator, and calculate summary statistics or means, SD and SE. You will typically start with Input CSV. If you clone an existing project, its data may already have been imported; re-running Input CSV requires access to the original CSV file.
 
-### Models
-Here you can select nodes for fitting linear models, generalised linear models, check model diagnostics, make predictions, as well as calculate means and other statistics.
+### Visualise
+Create scatterplots, histograms, density plots, boxplots and bar charts.
 
-### Other
-These focus primarily on data visualisation, including scatterplots, line plots, bar charts, and boxplots. There are also functions to summarise data, manipulate data types etc.
+### Analyse
+Fit linear and generalised linear models, check model diagnostics and residuals, make predictions, and run Tukey HSD comparisons. GLMM is available on the Standard plan.
+
+Data is expanded initially. Expand or collapse the groups and scroll the node list as needed; the action buttons remain visible below it.
 
 At the bottom of the Toolbar are three buttons: **Save, Download R, Help & Docs**. Your Rflow workflow is automatically saved to the server every 30 seconds, but you can click the **Save** button to save your workflow manually at any time. The **Download R** button allows you to download the R code for your workflow, which you can run in RStudio or any other R environment. Note that the Download R button only saves the R code, it does not save any data or analytical results. The **Help & Docs** button takes you to the main Rflow documentation pages.
 
 There is also a dropdown menu at the top of the Toolbar next to your username. This shows you your total disk usage, the project's disk usage, and under **Manage project storage** shows you every R object saved to the Rflow server in this project. You can manually delete these at any time to free up disk space, but note that this will reset the Rflow nodes associated with that R object.
 
 ## Rflow canvas
-Here you will build your workflow by dragging and dropping nodes from the Toolbar onto the canvas, and connecting them together to define the data flow. You can also move nodes around on the canvas, and delete nodes by selecting them and pressing the **Delete** key on your keyboard. If you do delete a node, any "downstream" nodes that depend on it will need to be re-run with new inputs. Each node has three states:
+Here you will build your workflow by clicking a node in the Toolbar, clicking the canvas to place it, and connecting nodes together to define the data flow. You can also move nodes around on the canvas, and delete nodes by selecting them and pressing the **Delete** key on your keyboard. If you do delete a node, any "downstream" nodes that depend on it will need to be re-run with new inputs. Each node has three states:
 
 * **Pending**: The node has yet to be configured and run. Shown in grey on the Rflow canvas.
 * **Completed**: The node has run successfully without errors. Shown in green on the Rflow canvas.
@@ -76,7 +80,7 @@ At the top right of the Rflow Panel is a **Node Help** button which opens a new 
 
 # Create a simple workflow
 ## Data import
-Begin by clicking on the **Data import / export** dropdown menu in the Toolbar, and selecting **Import CSV**. You will be prompted to click on the main Rflow canvas to place the node.
+In the **Data** dropdown in the Toolbar, select **Input CSV**. You will be prompted to click on the main Rflow canvas to place the node.
 
 ![](figs/interface_input_csv_pending.png){width=33% fig-align="center"}
 
@@ -95,7 +99,7 @@ You can see that the node is in a **Pending** state as it has not yet been confi
 You can copy and paste this code into RStudio or any other R environment to run it there. **Note**: you will need to change the file path in the `read.csv()` function to point to the location of the CSV file on your computer as RStudio may not detect its location automatically.
 
 ## Summary statistics
-Now we will calculate some very simple summary statistics. Open up the **Other** dropdown menu in the Rflow Toolbar, and click on ** Summary Stats**. Click on the Rflow canvas below your existing node, and connect the output handle of the **Import CSV** node to the input handle of the **Summary Stats** node. Your screen should now look like this:
+Now we will calculate some very simple summary statistics. In the **Data** dropdown in the Rflow Toolbar, click on **Summary stats**. Click on the Rflow canvas below your existing node, and connect the output handle of the **Input CSV** node to the input handle of the **Summary stats** node. Your workflow should look like this (the screenshot shows the previous toolbar layout):
 
 ![](figs/interface_input_csv_summary.png){width=100% fig-align="center"}
 

@@ -26,7 +26,7 @@ The Add Column node lets you take a single column from one dataframe and append 
 
 ## How to use it
 
-1. Drag an **Add Column** node onto the canvas from the **Other** section of the toolbar.
+1. Select **Add Column** in the **Data** section of the toolbar, then click the canvas to place it.
 2. Connect a dataframe to the **base** handle (top-left) — this is the dataframe that will receive the new column.
 3. Connect a second dataframe to the **source** handle (top-right) — this is where the column will be taken from.
 4. Open the panel by selecting the node, then choose the column to add from the **source** dropdown.

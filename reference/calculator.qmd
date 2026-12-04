@@ -27,7 +27,7 @@ The Calculator node performs simple arithmetic and log/exponential calculations.
 
 ## How to use it
 
-1. Drag a **Calculator** node onto the canvas from the **Other** section of the toolbar.
+1. Select **Calculator** in the **Data** section of the toolbar, then click the canvas to place it.
 2. Optionally connect a dataframe to the node. The input connection is not required.
 3. Select the node and choose an **Operation**.
 4. **Without a dataframe:** enter one number (for `log`, `log1p`, `exp`, `expm1`) or two numbers (for `-`, `+`, `*`, `/`).

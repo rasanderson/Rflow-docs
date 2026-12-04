@@ -48,7 +48,7 @@ After clicking the "Clone" button, click on the "Back to My Projects" button to 
 * Boxplot: Boxplot of chick weights for each diet group
 * Summary statistics: simple summary of the contents of your 4 
 columns
-* Mean / SD / SE: calculates means, standard deviations, standard errors etc. for each diet group
+* Mean / SD / SE: calculates means, variance, number of observations,standard deviations, standard errors for each diet group
 * Barchart: bar chart of mean chick weights with error bars for each diet group
 
 So the left side of the workflow broadly describes the "shape" of the data overall, while the right side gives you information about differences in chick weights with diet, both numerically and visually.

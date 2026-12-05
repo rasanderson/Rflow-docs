@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://rflow.co.uk/index.html</loc>
-    <lastmod>2026-11-27T15:56:25.516Z</lastmod>
+    <lastmod>2026-12-05T09:41:12.625Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/blog/index.html</loc>
@@ -14,15 +14,15 @@
   </url>
   <url>
     <loc>https://rflow.co.uk/tutorials/interface.html</loc>
-    <lastmod>2026-11-27T16:03:16.761Z</lastmod>
+    <lastmod>2026-12-05T14:39:43.260Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/tutorials/index.html</loc>
-    <lastmod>2026-09-19T14:13:17.572Z</lastmod>
+    <lastmod>2026-12-05T14:39:43.260Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/tutorials/tutorial_1a.html</loc>
-    <lastmod>2026-11-27T16:03:16.761Z</lastmod>
+    <lastmod>2026-12-05T14:39:43.260Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/about.html</loc>
@@ -30,66 +30,30 @@
   </url>
   <url>
     <loc>https://rflow.co.uk/reference/calculator.html</loc>
-    <lastmod>2026-11-05T12:41:03.592Z</lastmod>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/reference/residuals.html</loc>
     <lastmod>2026-06-19T12:08:27.134Z</lastmod>
   </url>
   <url>
-    <loc>https://rflow.co.uk/reference/models.html</loc>
+    <loc>https://rflow.co.uk/reference/density.html</loc>
+    <lastmod>2026-10-03T12:33:40.356Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/glm.html</loc>
     <lastmod>2026-11-27T11:25:29.425Z</lastmod>
   </url>
   <url>
-    <loc>https://rflow.co.uk/reference/index.html</loc>
-    <lastmod>2026-09-19T14:13:17.566Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/scatterplot.html</loc>
-    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/mean-stats.html</loc>
-    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
+    <loc>https://rflow.co.uk/reference/boxplot.html</loc>
+    <lastmod>2026-06-19T12:08:27.133Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/reference/add-column.html</loc>
-    <lastmod>2026-06-19T12:08:27.133Z</lastmod>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
   </url>
   <url>
-    <loc>https://rflow.co.uk/reference/tukey-hsd.html</loc>
-    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/data_import.html</loc>
-    <lastmod>2026-09-19T14:13:17.566Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/predict-lm.html</loc>
-    <lastmod>2026-11-27T11:25:29.425Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/output-csv.html</loc>
-    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/factor.html</loc>
-    <lastmod>2026-06-19T12:08:27.133Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/fundamentals/index.html</loc>
-    <lastmod>2026-06-19T12:08:27.132Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/summary-stats.html</loc>
-    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/linear-model.html</loc>
-    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rflow.co.uk/reference/barchart.html</loc>
+    <loc>https://rflow.co.uk/reference/diagnostics.html</loc>
     <lastmod>2026-06-19T12:08:27.133Z</lastmod>
   </url>
   <url>
@@ -97,24 +61,60 @@
     <lastmod>2026-10-03T12:33:40.356Z</lastmod>
   </url>
   <url>
-    <loc>https://rflow.co.uk/reference/diagnostics.html</loc>
+    <loc>https://rflow.co.uk/reference/barchart.html</loc>
     <lastmod>2026-06-19T12:08:27.133Z</lastmod>
   </url>
   <url>
-    <loc>https://rflow.co.uk/reference/other.html</loc>
-    <lastmod>2026-10-03T12:33:40.356Z</lastmod>
+    <loc>https://rflow.co.uk/reference/linear-model.html</loc>
+    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
   </url>
   <url>
-    <loc>https://rflow.co.uk/reference/boxplot.html</loc>
-    <lastmod>2026-06-19T12:08:27.133Z</lastmod>
+    <loc>https://rflow.co.uk/reference/output-csv.html</loc>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
   </url>
   <url>
-    <loc>https://rflow.co.uk/reference/glm.html</loc>
+    <loc>https://rflow.co.uk/reference/factor.html</loc>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/fundamentals/index.html</loc>
+    <lastmod>2026-06-19T12:08:27.132Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/summary-stats.html</loc>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/analyse.html</loc>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/predict-lm.html</loc>
     <lastmod>2026-11-27T11:25:29.425Z</lastmod>
   </url>
   <url>
-    <loc>https://rflow.co.uk/reference/density.html</loc>
-    <lastmod>2026-10-03T12:33:40.356Z</lastmod>
+    <loc>https://rflow.co.uk/reference/data_import.html</loc>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/tukey-hsd.html</loc>
+    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/visualise.html</loc>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/mean-stats.html</loc>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/scatterplot.html</loc>
+    <lastmod>2026-06-19T12:08:27.134Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rflow.co.uk/reference/index.html</loc>
+    <lastmod>2026-12-05T14:39:43.249Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/reference/glmm.html</loc>
@@ -134,15 +134,15 @@
   </url>
   <url>
     <loc>https://rflow.co.uk/tutorials/tutorial_1c.html</loc>
-    <lastmod>2026-09-19T14:13:17.572Z</lastmod>
+    <lastmod>2026-12-05T14:39:43.260Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/tutorials/tutorial_1b.html</loc>
-    <lastmod>2026-11-27T16:03:16.761Z</lastmod>
+    <lastmod>2026-12-04T16:59:56.377Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/faq/index.html</loc>
-    <lastmod>2026-11-27T16:03:16.751Z</lastmod>
+    <lastmod>2026-12-05T14:39:43.247Z</lastmod>
   </url>
   <url>
     <loc>https://rflow.co.uk/blog/posts/welcome/index.html</loc>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Models – Rflow</title>
+<title>Analyse – Rflow</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -74,7 +74,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -135,25 +135,180 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/models.html">Analyse</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/data_import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/other.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Visualise</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/models.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Analyse</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/add-column.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Add Column</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/barchart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Barchart</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/boxplot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Boxplot</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/calculator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calculator</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Density</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Diagnostics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/factor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Factor</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/glm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GLM</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/glmm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GLMM</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/histogram.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Histogram</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/input-csv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Input CSV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/linear-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear Model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/mean-stats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mean / SD / SE</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/output-csv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output CSV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/predict-lm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Predict</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/residuals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Residuals</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/scatterplot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Scatterplot</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/summary-stats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary Statistics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/tukey-hsd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TukeyHSD</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#model-nodes" id="toc-model-nodes" class="nav-link active" data-scroll-target="#model-nodes">Model nodes</a>
+  <li><a href="#analysis-nodes" id="toc-analysis-nodes" class="nav-link active" data-scroll-target="#analysis-nodes">Analysis nodes</a>
   <ul class="collapse">
-  <li><a href="#mean-sd-node" id="toc-mean-sd-node" class="nav-link" data-scroll-target="#mean-sd-node">Mean / SD node</a></li>
   <li><a href="#linear-model-node" id="toc-linear-model-node" class="nav-link" data-scroll-target="#linear-model-node">Linear model node</a></li>
   <li><a href="#glm-node" id="toc-glm-node" class="nav-link" data-scroll-target="#glm-node">GLM node</a></li>
   <li><a href="#glmm-node" id="toc-glmm-node" class="nav-link" data-scroll-target="#glmm-node">GLMM node</a></li>
-  <li><a href="#diagnostics-node" id="toc-diagnostics-node" class="nav-link" data-scroll-target="#diagnostics-node">Diagnostics node</a></li>
   <li><a href="#predict-node" id="toc-predict-node" class="nav-link" data-scroll-target="#predict-node">Predict node</a></li>
+  <li><a href="#residuals-node" id="toc-residuals-node" class="nav-link" data-scroll-target="#residuals-node">Residuals node</a></li>
   <li><a href="#tukey-hsd-node" id="toc-tukey-hsd-node" class="nav-link" data-scroll-target="#tukey-hsd-node">Tukey HSD node</a></li>
+  <li><a href="#diagnostics-node" id="toc-diagnostics-node" class="nav-link" data-scroll-target="#diagnostics-node">Diagnostics node</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -163,7 +318,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Models</h1>
+<h1 class="title">Analyse</h1>
 </div>
 
 
@@ -180,13 +335,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="model-nodes" class="level2">
-<h2 class="anchored" data-anchor-id="model-nodes">Model nodes</h2>
-<p>Nodes grouped under the “Models” category range from simple calculations of means, standard deviations or standard errors, through to linear models and generalised linear models. Other nodes allow you to check the assumptions of your models and make predictions.</p>
-<section id="mean-sd-node" class="level3">
-<h3 class="anchored" data-anchor-id="mean-sd-node"><a href="../reference/mean-stats.html">Mean / SD node</a></h3>
-<p>Uses the conventional “Response ~ Explanatory variable(s)” approach to calculate means, SD, SE, number of variables etc. Output is a data frame which can be used in subsequent nodes.</p>
-</section>
+<section id="analysis-nodes" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-nodes">Analysis nodes</h2>
+<p>The <strong>Analyse</strong> toolbar group contains nodes for fitting linear and generalised linear models, checking models and making predictions.</p>
 <section id="linear-model-node" class="level3">
 <h3 class="anchored" data-anchor-id="linear-model-node"><a href="../reference/linear-model.html">Linear model node</a></h3>
 <p>This node uses R’s <code>lm()</code> function to fit a linear model to your data. The model is specified using the conventional “Response ~ Explanatory variable(s)” formula. Output can be in <code>summary()</code> format, usually better for “regression” type models, or <code>anova()</code> format to produce F-statistics. If needed, the latter can use the <code>car()</code> library to produce Type II or Type III ANOVA tables if you have unbalanced designs. Output can be saved as an R object of class <code>lm</code>.</p>
@@ -199,17 +350,21 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="glmm-node"><a href="../reference/glmm.html">GLMM node</a></h3>
 <p>This Standard-plan node uses <code>glmmTMB()</code> and supports a wider range of error distributions. Its fitted models can be large and consume storage quota.</p>
 </section>
-<section id="diagnostics-node" class="level3">
-<h3 class="anchored" data-anchor-id="diagnostics-node"><a href="../reference/diagnostics.html">Diagnostics node</a></h3>
-<p>Uses the <code>DHARMa</code> package to check the assumptions of your model. This node can be used with model objects produced by the Linear model, GLM or GLMM nodes. Choice of QQ plots or residual plots are available.</p>
-</section>
 <section id="predict-node" class="level3">
 <h3 class="anchored" data-anchor-id="predict-node"><a href="../reference/predict-lm.html">Predict node</a></h3>
 <p>Allows you to make predictions from linear, GLM or GLMM models. The predictions can be made for a single data value, or based on a data frame of new values.</p>
 </section>
+<section id="residuals-node" class="level3">
+<h3 class="anchored" data-anchor-id="residuals-node"><a href="../reference/residuals.html">Residuals node</a></h3>
+<p>Extracts residuals from a fitted model.</p>
+</section>
 <section id="tukey-hsd-node" class="level3">
 <h3 class="anchored" data-anchor-id="tukey-hsd-node"><a href="../reference/tukey-hsd.html">Tukey HSD node</a></h3>
 <p>This node uses R’s <code>TukeyHSD()</code> function to perform Tukey’s Honest Significant Difference test for pairwise comparisons of means. Typically used where you have a categorical explanatory variable with more than two levels.</p>
+</section>
+<section id="diagnostics-node" class="level3">
+<h3 class="anchored" data-anchor-id="diagnostics-node"><a href="../reference/diagnostics.html">Diagnostics node</a></h3>
+<p>Uses the <code>DHARMa</code> package to check the assumptions of your model. This node can be used with model objects produced by the Linear model, GLM or GLMM nodes. Choice of QQ plots or residual plots are available.</p>
 
 
 </section>

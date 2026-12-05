@@ -179,7 +179,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tutorial_1c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial 1C: Bar charts with error bars</span></a>
+ <span class="menu-text">Tutorial 1C: Visualising grouped data with boxplots and bar charts</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -207,9 +207,9 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#toolbar" id="toc-toolbar" class="nav-link" data-scroll-target="#toolbar">Toolbar</a>
   <ul class="collapse">
-  <li><a href="#data-import-export-nodes" id="toc-data-import-export-nodes" class="nav-link" data-scroll-target="#data-import-export-nodes">Data import / export nodes</a></li>
-  <li><a href="#models" id="toc-models" class="nav-link" data-scroll-target="#models">Models</a></li>
-  <li><a href="#other" id="toc-other" class="nav-link" data-scroll-target="#other">Other</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#visualise" id="toc-visualise" class="nav-link" data-scroll-target="#visualise">Visualise</a></li>
+  <li><a href="#analyse" id="toc-analyse" class="nav-link" data-scroll-target="#analyse">Analyse</a></li>
   </ul></li>
   <li><a href="#rflow-canvas" id="toc-rflow-canvas" class="nav-link" data-scroll-target="#rflow-canvas">Rflow canvas</a></li>
   <li><a href="#rflow-panel" id="toc-rflow-panel" class="nav-link" data-scroll-target="#rflow-panel">Rflow Panel</a></li>
@@ -285,7 +285,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="rflow-workflow-editor" class="level1">
 <h1>Rflow workflow editor</h1>
-<p>Click on the <strong>Open</strong> button on your testproject card to open the Rflow workflow editor.</p>
+<p>Click on the <strong>Open</strong> button on your project card to open the Rflow workflow editor.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figs/interface_rflow_workflow_editor.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
@@ -294,25 +294,26 @@ ul.task-list li input[type="checkbox"] {
 <p>This is the main Rflow workflow editor interface. The workflow editor is where you will create and manage your data analysis workflows. The main components of the workflow editor are:</p>
 <section id="toolbar" class="level2">
 <h2 class="anchored" data-anchor-id="toolbar">Toolbar</h2>
-<p>Allows you to select Rflow workflow nodes from dropdown menus. These are grouped into:</p>
-<section id="data-import-export-nodes" class="level3">
-<h3 class="anchored" data-anchor-id="data-import-export-nodes">Data import / export nodes</h3>
-<p>You will typically start your workflow with a data import node, which allows you to import data from a CSV file. If you Clone an existing Rflow project, you may find that the data has already been imported. <strong>Note</strong> : if you attempt to re-run a data import node it will expect to have access to the original CSV file.</p>
+<p>Select Rflow workflow nodes from these dropdown menus, in order:</p>
+<section id="data" class="level3">
+<h3 class="anchored" data-anchor-id="data">Data</h3>
+<p>Import and export CSV files, add columns, convert columns to factors, use the calculator, and calculate summary statistics or means, SD and SE. You will typically start with Input CSV. If you clone an existing project, its data may already have been imported; re-running Input CSV requires access to the original CSV file.</p>
 </section>
-<section id="models" class="level3">
-<h3 class="anchored" data-anchor-id="models">Models</h3>
-<p>Here you can select nodes for fitting linear models, generalised linear models, check model diagnostics, make predictions, as well as calculate means and other statistics.</p>
+<section id="visualise" class="level3">
+<h3 class="anchored" data-anchor-id="visualise">Visualise</h3>
+<p>Create scatterplots, histograms, density plots, boxplots and bar charts.</p>
 </section>
-<section id="other" class="level3">
-<h3 class="anchored" data-anchor-id="other">Other</h3>
-<p>These focus primarily on data visualisation, including scatterplots, line plots, bar charts, and boxplots. There are also functions to summarise data, manipulate data types etc.</p>
+<section id="analyse" class="level3">
+<h3 class="anchored" data-anchor-id="analyse">Analyse</h3>
+<p>Fit linear and generalised linear models, check model diagnostics and residuals, make predictions, and run Tukey HSD comparisons. GLMM is available on the Standard plan.</p>
+<p>Data is expanded initially. Expand or collapse the groups and scroll the node list as needed; the action buttons remain visible below it.</p>
 <p>At the bottom of the Toolbar are three buttons: <strong>Save, Download R, Help &amp; Docs</strong>. Your Rflow workflow is automatically saved to the server every 30 seconds, but you can click the <strong>Save</strong> button to save your workflow manually at any time. The <strong>Download R</strong> button allows you to download the R code for your workflow, which you can run in RStudio or any other R environment. Note that the Download R button only saves the R code, it does not save any data or analytical results. The <strong>Help &amp; Docs</strong> button takes you to the main Rflow documentation pages.</p>
 <p>There is also a dropdown menu at the top of the Toolbar next to your username. This shows you your total disk usage, the project’s disk usage, and under <strong>Manage project storage</strong> shows you every R object saved to the Rflow server in this project. You can manually delete these at any time to free up disk space, but note that this will reset the Rflow nodes associated with that R object.</p>
 </section>
 </section>
 <section id="rflow-canvas" class="level2">
 <h2 class="anchored" data-anchor-id="rflow-canvas">Rflow canvas</h2>
-<p>Here you will build your workflow by dragging and dropping nodes from the Toolbar onto the canvas, and connecting them together to define the data flow. You can also move nodes around on the canvas, and delete nodes by selecting them and pressing the <strong>Delete</strong> key on your keyboard. If you do delete a node, any “downstream” nodes that depend on it will need to be re-run with new inputs. Each node has three states:</p>
+<p>Here you will build your workflow by clicking a node in the Toolbar, clicking the canvas to place it, and connecting nodes together to define the data flow. You can also move nodes around on the canvas, and delete nodes by selecting them and pressing the <strong>Delete</strong> key on your keyboard. If you do delete a node, any “downstream” nodes that depend on it will need to be re-run with new inputs. Each node has three states:</p>
 <ul>
 <li><strong>Pending</strong>: The node has yet to be configured and run. Shown in grey on the Rflow canvas.</li>
 <li><strong>Completed</strong>: The node has run successfully without errors. Shown in green on the Rflow canvas.</li>
@@ -335,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
 <h1>Create a simple workflow</h1>
 <section id="data-import" class="level2">
 <h2 class="anchored" data-anchor-id="data-import">Data import</h2>
-<p>Begin by clicking on the <strong>Data import / export</strong> dropdown menu in the Toolbar, and selecting <strong>Import CSV</strong>. You will be prompted to click on the main Rflow canvas to place the node.</p>
+<p>In the <strong>Data</strong> dropdown in the Toolbar, select <strong>Input CSV</strong>. You will be prompted to click on the main Rflow canvas to place the node.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figs/interface_input_csv_pending.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:33.0%"></p>
@@ -359,17 +360,25 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="summary-statistics" class="level2">
 <h2 class="anchored" data-anchor-id="summary-statistics">Summary statistics</h2>
-<p>Now we will calculate some very simple summary statistics. Open up the <strong>Other</strong> dropdown menu in the Rflow Toolbar, and click on ** Summary Stats<strong>. Click on the Rflow canvas below your existing node, and connect the output handle of the </strong>Import CSV** node to the input handle of the <strong>Summary Stats</strong> node. Your screen should now look like this:</p>
+<p>Now we will calculate some very simple summary statistics. In the <strong>Data</strong> dropdown in the Rflow Toolbar, click on <strong>Summary stats</strong>. Click on the Rflow canvas below your existing node, and connect the output handle of the <strong>Input CSV</strong> node to the input handle of the <strong>Summary stats</strong> node. Your workflow should look like this:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figs/interface_input_csv_summary.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 <p>Note that as soon as you connect the nodes, the Summary Stats node detects the <code>chicks_dat</code> object from the upstream node. Summary Stats has an output handle (it would just pass <code>chicks_dat</code> unchanged to any downstream nodes). It is very simple, and only needs a comment, before running. Add a comment, and click the “Run” button in the Rflow Panel.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figs/interface_summary_output_panel.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
-</figure>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="figs/interface_summary_input_panel.png" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="figs/interface_summary_output_panel.png" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="figs/interface_summary_rcode_panel.png" class="img-fluid"></p>
+</div>
+</div>
 </div>
 <p>As the <code>chicks_dat</code> contains a mixture of numeric and categorical data, these are presented neatly in the Output tab of the Rflow Panel. The numeric data is summarised with the mean, standard deviation, minimum, maximum, and quartiles. As usual you can click on the <strong>R Code</strong> tab to see the R code generated by this node.</p>
 </section>

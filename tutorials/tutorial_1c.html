@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Tutorial 1C: Bar charts with error bars – Rflow</title>
+<title>Tutorial 1C: Visualising grouped data with boxplots and bar charts – Rflow</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -140,7 +140,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/tutorial_1c.html">Tutorial 1C: Bar charts with error bars</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/tutorial_1c.html">Tutorial 1C: Visualising grouped data with boxplots and bar charts</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -179,7 +179,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tutorial_1c.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Tutorial 1C: Bar charts with error bars</span></a>
+ <span class="menu-text">Tutorial 1C: Visualising grouped data with boxplots and bar charts</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -199,6 +199,11 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives">Learning Objectives</a></li>
+  <li><a href="#step-1-clone-the-rflow-project" id="toc-step-1-clone-the-rflow-project" class="nav-link" data-scroll-target="#step-1-clone-the-rflow-project">Step 1: Clone the Rflow project</a></li>
+  <li><a href="#step-2-import-the-data" id="toc-step-2-import-the-data" class="nav-link" data-scroll-target="#step-2-import-the-data">Step 2: Import the data</a></li>
+  <li><a href="#step-3-boxplot" id="toc-step-3-boxplot" class="nav-link" data-scroll-target="#step-3-boxplot">Step 3: Boxplot</a></li>
+  <li><a href="#step-4-means-sd-and-se-for-each-site-and-transect" id="toc-step-4-means-sd-and-se-for-each-site-and-transect" class="nav-link" data-scroll-target="#step-4-means-sd-and-se-for-each-site-and-transect">Step 4: Means, SD and SE for each site and transect</a></li>
+  <li><a href="#step-5-bar-chart-with-error-bars" id="toc-step-5-bar-chart-with-error-bars" class="nav-link" data-scroll-target="#step-5-bar-chart-with-error-bars">Step 5: Bar chart with error bars</a></li>
   </ul>
 </nav>
     </div>
@@ -207,7 +212,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Tutorial 1C: Bar charts with error bars</h1>
+<h1 class="title">Tutorial 1C: Visualising grouped data with boxplots and bar charts</h1>
 </div>
 
 
@@ -226,7 +231,163 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="learning-objectives" class="level3">
 <h3 class="anchored" data-anchor-id="learning-objectives">Learning Objectives</h3>
-<p>Coming soon…</p>
+<p>In this example we extend the visualisation of continuous data with categorical explanatory variables, where there are two explanatories. This means we want to “group” the data when visualising it, to show the categories. The example data is from various samples of bivalve abundance in the North Sea, at four different study sites (A-D), across two transects (T1, T2) which can be downloaded from <a href="data_workflows/bivalves.csv" download="">bivalves.csv</a>. The dataset has 5 columns:</p>
+<ul>
+<li><code>abundance</code> - the abundance of bivalves in each sample</li>
+<li><code>transect</code> - the transect that the sample was taken from (T1 or T2)</li>
+<li><code>site</code> - the study site that the sample was taken from (A to D)</li>
+<li><code>site_sample</code> - the sample number for each site (1 to 3)</li>
+<li><code>taxon</code> - bivalves for the entire dataset.</li>
+</ul>
+<p>Only the <code>abundance</code>, <code>transect</code> and <code>site</code> columns will be used in this tutorial. The other two columns are included for completeness.</p>
+</section>
+<section id="step-1-clone-the-rflow-project" class="level1">
+<h1>Step 1: Clone the Rflow project</h1>
+<p>Hit the “Clone” button in the top right corner of this page to create a copy of this Rflow tutorial 1b in your own account. You can then edit the project and run the code. Once it is cloned, go back to your Rflow projects and open the tutorial:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_workflow.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+<p>You can see that the project is very simple with just four nodes:</p>
+<ul>
+<li>Input CSV - imports the data from the CSV file</li>
+<li>Boxplot - creates a boxplot of the data</li>
+<li>Mean / SD / SE - calculates means, variance, number of observations, standard deviations, standard errors for each site and transect</li>
+<li>Bar chart - creates a bar chart of the abundance data grouped by site and transect, with error bars showing the standard error of the mean.</li>
+</ul>
+</section>
+<section id="step-2-import-the-data" class="level1">
+<h1>Step 2: Import the data</h1>
+<p>The first node is an Input CSV node. Click on the node to open it and then click the “Choose file” button to select the <code>bivalves.csv</code> file that you downloaded earlier. Once you have selected the file, click “Run” to import the data. The Input, Output and R Code panels are shown below:</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_inputcsv_input_panel.png" class="img-fluid figure-img"></p>
+<figcaption>Input panel</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_inputcsv_output_panel.png" class="img-fluid figure-img"></p>
+<figcaption>Output panel</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_inputcsv_r_panel.png" class="img-fluid figure-img"></p>
+<figcaption>R code panel</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>You can see that the data has been imported successfully and is displayed in the Output panel. The R code used to import the data is shown in the R Code panel. You can also see that the data has 3 columns and 60 rows.</p>
+</section>
+<section id="step-3-boxplot" class="level1">
+<h1>Step 3: Boxplot</h1>
+<p>As usual, we recommend using a boxplot as an initial visualisation of data where you have categorical explanatory variables. Click on the “Boxplot” node to open it and then click “Run” to create a boxplot of the data. The Input, Output and R Code panels are shown below:</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_boxplot_input_panel.png" class="img-fluid figure-img"></p>
+<figcaption>Input panel</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_boxplot_output_panel.png" class="img-fluid figure-img"></p>
+<figcaption>Output panel</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_boxplot_r_code_panel.png" class="img-fluid figure-img"></p>
+<figcaption>R code panel</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>You can see that there are big differences in bivalve abundances, both between the sites and transects.</p>
+</section>
+<section id="step-4-means-sd-and-se-for-each-site-and-transect" class="level1">
+<h1>Step 4: Means, SD and SE for each site and transect</h1>
+<p>Click on the “Means / SD” node. This node also calculates the variance, number of observations, and standard error (SE) for each group. In the figures below we display the input panel, the output panel and the R code panel. This is useful for comparing means and variation across different diet groups.</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_mean_input_panel.png" class="img-fluid figure-img"></p>
+<figcaption>Input panel</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_mean_output_panel.png" class="img-fluid figure-img"></p>
+<figcaption>Output panel</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_mean_r_code_panel.png" class="img-fluid figure-img"></p>
+<figcaption>R code panel</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Scroll across in the Output panel to view all the summary statistics. Note in the R code panel the use of the <code>aggregate()</code> function to calculate the summary statistics for each group. The <code>by</code> argument specifies the grouping variables, in this case <code>site</code> and <code>transect</code>. The <code>FUN</code> argument specifies the function to be applied to each group, in this case <code>mean</code>, <code>sd</code>, and <code>length</code> (for the number of observations). The standard error is calculated as the standard deviation divided by the square root of the number of observations. We store the grouped summary statistics in the R data.frame <code>bivalves_stats</code>.</p>
+</section>
+<section id="step-5-bar-chart-with-error-bars" class="level1">
+<h1>Step 5: Bar chart with error bars</h1>
+<p>Click on the “Barchart” node. In the figures below we display the input panel, the output panel and the R code panel. Here we show mean bivalve abundance at each site and transect, with error bars showing the standard error of the mean.</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_barchart_input_panel.png" class="img-fluid figure-img"></p>
+<figcaption>Input panel</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_barchart_output_panel.png" class="img-fluid figure-img"></p>
+<figcaption>Output panel</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/tutorial_1c_barchart_r_code_panel.png" class="img-fluid figure-img"></p>
+<figcaption>R code panel</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Note: Whilst bar charts provide a useful summary and are regularly shown in peer-reviewed publications, remember our caveats about bar charts in the <a href="../tutorials/tutorial_1b.html">Tutorial 1B</a> and <a href="../tutorials/tutorial_1a.html">Tutorial 1A</a> tutorials. In particular, bar charts can be misleading if the data is not normally distributed or if there are outliers. Always consider using boxplots to visualize the raw data alongside summary statistics. Here, the boxplot indicated no major outliers, so the bar chart is a reasonable summary of the data.</p>
 
 
 </section>

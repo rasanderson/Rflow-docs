@@ -25,17 +25,17 @@ Step-by-step tutorials for learning Rflow. ***In development***. More tutorials 
 
 ::: {.clickable-feature-card}
 <a href="tutorial_1b.qmd" class="card-link">
-  <h3>Tutorial 1B: Simple visualisation</h3>
+  <h3>Tutorial 1B: Simple scatterplot visualisation</h3>
 
-  This tutorial introduces you to a range of simple visualisation techniques, including scatterplots, line plots, and bar charts.
+  Basics of creating simple data visualisation with scatterplots  in Rflow, with lines, colours.
   </a>
 :::
 
 ::: {.clickable-feature-card}
 <a href="tutorial_1c.qmd" class="card-link">
-  <h3>Tutorial 1C: Bar charts with error bars</h3>
+  <h3>Tutorial 1C: Basic visualisation of grouped categorical data </h3>
   
-  Producing bar charts with error bars is a common task in many environmental and biological datasets. This tutorial shows you how to do this in Rflow.
+  Introduction to use of boxplots and bar charts to visualise data with grouped categorical variables.
 </a>
 
 :::

@@ -13,7 +13,7 @@ No installation is required. Rflow is a web-based application that runs in your 
 
 :::{.callout-note collapse="true" icon="false"}
 ### Is Rflow free to use?
-You can sign up for a free Rflow account and use most features, but the numbers of projects and disk quota are limited.
+You can sign up for a free Rflow account and use most features, but the numbers of projects and disk quota are limited. See the [Rflow Pricing Page](../docs/pricing.qmd){target="_blank"} for more information.
 :::
 
 :::{.callout-note collapse="true" icon="false"}
@@ -38,7 +38,7 @@ No. If you want to export your Rflow workflow for use in an IDE such as VS Code,
 
 :::{.callout-note collapse="true" icon="false"}
 ### When will Rflow Standard be available to purchase?
-Subscriptions for Rflow Standard will be available in late 2026. We are currently in beta testing and will announce the official release date on our website.
+Subscriptions for Rflow Standard will be available in 2027. We are currently in beta testing and will announce the official release date on our website.
 :::
 
 :::{.callout-note collapse="true" icon="false"}
@@ -52,6 +52,11 @@ The GLM node is available on Free and Standard; running the GLMM node requires S
 | CPU speed | Fast | Slower |
 | Available error models | Limited | Numerous |
 | Random effects | No | Yes |
+| Repeated measures | No | Yes |
+| Zero-inflated models | No | Yes |
+| Zero-truncated models | No | Yes |
+| Temporal autocorrelation | No | Yes |
+| Spatial autocorrelation | No | Yes |
 | Saved model size | Small | Large |
 :::
 
@@ -66,7 +71,22 @@ The standard base `plot.lm()` and especially `plot.glm()` can be difficult to in
 :::
 
 ::: {.callout-note collapse="true" icon="false"}
-### How do I do paired t-tests, nonparametric tests etc. Rflow?
+### How do I do paired t-tests, nonparametric tests etc. in Rflow?
 You might be puzzled that lots of "standard" statistical tests appear to be missing from Rflow. Many statistics packages have separate functions for numerous tests, e.g. paired t-test, one-way ANOVA, two-way ANOVA, Kruskal-Wallis test, etc. In Rflow, we have unified all of these tests into a single framework based on (generalised) linear models. This has the advantage that you can use the same workflow for many different tests, and it is easier to learn and understand. This philosophy is explained in more detail in [Common Statistical Tests](https://lindeloev.github.io/tests-as-linear/){target="_blank"} and we will be adding Rflow-specific tutorials on this topic in the near future.
-]
+:::
+
+:::{.callout-note collapse="true" icon="false"}
+### Why are "tidyverse" methods not available in Rflow?
+This is a deliberate design choice. We have tried to use "Base R" where possible, `ggplot2` for visualisations, plus a small number of additional analytical packages. The tidyverse philsophy is actually difficult to learn as it uses something called Nonstandard Evaluation (NSE) in its coding. This can make tidyverse code more difficult to understand and debug. See also [Prof Norm Matloff's blog post](https://matloff.wordpress.com/2022/04/02/greatly-revised-edition-of-tidyverse-skeptic/){target="_blank"} for a discussion of the pros and cons of NSE, and [Jasper McChesney's blog post](https://medium.com/data-science/a-thousand-gadgets-my-thoughts-on-the-r-tidyverse-2441d8504433){target="_blank"} for a discussion of the pros and cons of the tidyverse philosophy. Some of the Rflow team regularly use tidyverse methods in their own R coding, but we consider it better for beginners to focus on Base R first.
+:::
+
+
+::: {.callout-note collapse="true" icon="false"}
+### What books do you recommend for learning statistics and R?
+We particularly recommend the following books for learning statistics and R:
+
+* [The R Book, 3rd Edition (2022) by Elinor Jones, Simon Harden, Michael J. Crawley](https://www.wiley.com/en-gb/shop/general-introductory-statistics/the-r-book-3rd-edition-p-9781119634324){target="_blank"} ISBN: 978-1-119-63432-4. Now in its 3rd edition, this is a comprehensive reference for R and statistics. It is a large book, but it is very readable and has many examples. The third edition includes information on `ggplot2` plots, but tries to avoid the "tidyverse" philosophy, which is not used in Rflow.
+* [Experimental Design and Data Analysis for Biologists, 2nd Edition (2017) by Gerry P. Quinn and Michael J. Keough](https://www.cambridge.org/highereducation/books/experimental-design-and-data-analysis-for-biologists/7AA1811FE2E249CE6065ACD6F3B68C41#overview){target="_blank"} ISBN: 978-1-107-09120-0. This is a very readable book that explains the principles of experimental design and data analysis in a clear and practical way. It is particularly useful for biologists, but the principles are applicable to many other fields as well. There is a [companion website](https://qkstats.com/?googsrc=ai-uk) with R code and data sets for the examples in the book. A particular strength of the second edition is that the authors often explain classifical statistical tests in terms of (generalised) linear models, which is the philosophy used in Rflow. There is also a big emphasis of the importance of quantifying effect sizes, rather than merely focusing on p-valuse.
+* [Applied Statistical Modelling for Ecologists. A practical guide to Bayesian and likelihood inference using R, JAGS, NIMBLE, Stan and TMB (2024) by Marc Kery & Kenneth Kellner](https://shop.elsevier.com/books/applied-statistical-modelling-for-ecologists/kery/978-0-443-13715-0){target="_blank"} As the title suggests, this book utilises a Bayesian approach (not currently available in Rflow) which allows maximum flexibility when model fitting. What is particularly impressive about the text is the authors' approach of generating artificial datasets (from known information about various study species) and then fitting both conventional frequentist and Bayesian models to these dataset. This "reconstruction" of the data from the models, via their "motorbike rebuilding" analogy, gives the reader an exceptionally clear understanding of how the models work and how to interpret the results. The book is very readable and has many examples, but it is not a beginner's book. It is particularly useful for ecologists, but the principles are applicable to many other fields as well.
+
 :::

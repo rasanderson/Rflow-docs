@@ -32,7 +32,7 @@ The **Output CSV** node exports a dataframe from your workflow as a downloadable
 
 | Setting | Required | Description |
 |---------|----------|-------------|
-| Upstream connection | Yes | A node providing data (e.g. Input CSV, Mean / SD) |
+| Upstream connection | Yes | A node providing data (e.g. Input CSV, Mean / SD / SE) |
 | Filename | Yes | Output filename, must end with `.csv` |
 | Comment | No | An annotation for the generated R code |
 

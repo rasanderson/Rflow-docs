@@ -68,6 +68,9 @@ website:
       title: "Reference"
       contents:
         - reference/index.qmd
+        - reference/data_import.qmd
+        - reference/visualise.qmd
+        - reference/analyse.qmd
         - reference/add-column.qmd
         - reference/barchart.qmd
         - reference/boxplot.qmd

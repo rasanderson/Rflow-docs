@@ -1,7 +1,81 @@
 --- 
-title: "Tutorial 1C: Bar charts with error bars"
+title: "Tutorial 1C: Visualising grouped data with boxplots and bar charts"
 format: html
 ---
 
 ### Learning Objectives
-Coming soon...
+In this example we extend the visualisation of continuous data with categorical explanatory variables, where there are two explanatories. This means we want to "group" the data when visualising it, to show the categories. The example data is from various samples of bivalve abundance in the North Sea, at four different study sites (A-D), across two transects (T1, T2) which can be downloaded from [bivalves.csv](data_workflows/bivalves.csv){download=""}. The dataset has 5 columns:
+
+* `abundance` - the abundance of bivalves in each sample
+* `transect` - the transect that the sample was taken from (T1 or T2)
+* `site` - the study site that the sample was taken from (A to D)
+* `site_sample` - the sample number for each site (1 to 3)
+* `taxon` - bivalves for the entire dataset.
+
+Only the `abundance`, `transect` and `site` columns will be used in this tutorial. The other two columns are included for completeness.
+
+# Step 1: Clone the Rflow project
+Hit the "Clone" button in the top right corner of this page to create a copy of this Rflow tutorial 1b in your own account. You can then edit the project and run the code. Once it is cloned, go back to your Rflow projects and open the tutorial:
+
+![](figs/tutorial_1c_workflow.png){width=50% fig-align="center"}
+
+You can see that the project is very simple with just four nodes:
+
+* Input CSV - imports the data from the CSV file
+* Boxplot - creates a boxplot of the data
+* Mean / SD / SE - calculates means, variance, number of observations, standard deviations, standard errors for each site and transect
+* Bar chart - creates a bar chart of the abundance data grouped by site and transect, with error bars showing the standard error of the mean.
+
+# Step 2: Import the data
+The first node is an Input CSV node. Click on the node to open it and then click the "Choose file" button to select the `bivalves.csv` file that you downloaded earlier. Once you have selected the file, click "Run" to import the data. The Input, Output and R Code panels are shown below:
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_1c_inputcsv_input_panel.png)
+
+![Output panel](figs/tutorial_1c_inputcsv_output_panel.png)
+
+![R code panel](figs/tutorial_1c_inputcsv_r_panel.png)
+:::
+
+You can see that the data has been imported successfully and is displayed in the Output panel. The R code used to import the data is shown in the R Code panel. You can also see that the data has 3 columns and 60 rows.
+
+# Step 3: Boxplot
+
+As usual, we recommend using a boxplot as an initial visualisation of data where you have categorical explanatory variables. Click on the "Boxplot" node to open it and then click "Run" to create a boxplot of the data. The Input, Output and R Code panels are shown below:
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_1c_boxplot_input_panel.png)
+
+![Output panel](figs/tutorial_1c_boxplot_output_panel.png)
+
+![R code panel](figs/tutorial_1c_boxplot_r_code_panel.png)
+:::
+
+You can see that there are big differences in bivalve abundances, both between the sites and transects.
+
+# Step 4: Means, SD and SE for each site and transect
+
+Click on the "Means / SD" node. This node also calculates the variance, number of observations, and standard error (SE) for each group. In the figures below we display the input panel, the output panel and the R code panel. This is useful for comparing means and variation across different diet groups.
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_1c_mean_input_panel.png)
+
+![Output panel](figs/tutorial_1c_mean_output_panel.png)
+
+![R code panel](figs/tutorial_1c_mean_r_code_panel.png)
+:::
+
+Scroll across in the Output panel to view all the summary statistics. Note in the R code panel the use of the `aggregate()` function to calculate the summary statistics for each group. The `by` argument specifies the grouping variables, in this case `site` and `transect`. The `FUN` argument specifies the function to be applied to each group, in this case `mean`, `sd`, and `length` (for the number of observations). The standard error is calculated as the standard deviation divided by the square root of the number of observations. We store the grouped summary statistics in the R data.frame `bivalves_stats`.
+
+# Step 5: Bar chart with error bars
+Click on the "Barchart" node. In the figures below we display the input panel, the output panel and the R code panel. Here we show mean bivalve abundance at each site and transect, with error bars showing the standard error of the mean. 
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_1c_barchart_input_panel.png)
+
+![Output panel](figs/tutorial_1c_barchart_output_panel.png)
+
+![R code panel](figs/tutorial_1c_barchart_r_code_panel.png)
+:::
+
+Note: Whilst bar charts provide a useful summary and are regularly shown in peer-reviewed publications, remember our caveats about bar charts in the [Tutorial 1B](tutorial_1b.qmd) and [Tutorial 1A](tutorial_1a.qmd) tutorials. In particular, bar charts can be misleading if the data is not normally distributed or if there are outliers. Always consider using boxplots to visualize the raw data alongside summary statistics. Here, the boxplot indicated no major outliers, so the bar chart is a reasonable summary of the data.

@@ -26,7 +26,7 @@ The Factor node converts a selected column in the connected dataframe into an R 
 
 ## How to use it
 
-1. Drag a **Factor** node onto the canvas from the **Other** section.
+1. Select **Factor** in the **Data** section of the toolbar, then click the canvas to place it.
 2. Connect a dataframe-producing node such as **Input CSV** to the Factor node.
 3. Select the node and choose the column you want to convert in the panel.
 4. Click **Run**.

@@ -1,0 +1,145 @@
+--- 
+title: "Tutorial 2A: Linear models with continuous explanatory variables"
+format: html
+---
+
+### Learning Objectives
+Here we learn how to fit a simple linear model with a single continuous explanatory variable. The response is the growth rate of caterpillars (mg/day) and the explanatory is the tannin concentration (mg) in their diet. Tannins produced by plants are known to reduce the growth rate of many species of insects. You can download the tutoraial dataset from [caterpillars.csv](data_workflows/caterpillars.csv){download=""}. The dataset has 2 columns:
+
+* `tannin` - the tannin concentration in the diet (mg)
+* `growth` - the growth rate of the caterpillars (mg/day)
+
+Note that the first column in this dataset is actually the response; whilst you always want to think of your plots and models in the form of "response ~ explanatory", the data is often stored in the opposite order. This is not a problem, but it is something to be aware of when you are working with data. You must therefore consider the biological question you are asking and ensure that you are using the correct response and explanatory variables in your analysis.
+
+# Clone the Rflow project
+Hit the "Clone" button in the top right corner of this page to create a copy of this Rflow tutorial 1b in your own account. You can then edit the project and run the code. Once it is cloned, go back to your Rflow projects and open the tutorial:
+
+![](figs/tutorial_2a_workflow.png){width=50% fig-align="center"}
+
+This project is more complex than those in previous tutorials, as it has eight nodes:
+
+* Input CSV - imports the data from the CSV file
+* Summary stats - overall summary statistics for the data
+* Scatterplot - creates a scatterplot of the data, growth on y-axis, tannin on x-axis
+* Linear model - fits a linear model to the data and outputs the model summary
+* Residuals - extract the residuals (unknown error variation) from the model into a new data.frame
+* Histogram - frequency histogram of the residuals to visualize the distribution of errors.
+* Diagnostics - more formal evaluation of model assumptions than is possible by simple visualisation of the residuals.
+* Predict LM - use the fitted linear model to make predictions for new data.
+
+# Step 1: Import the data
+The first node is an Input CSV node. Click on the node to open it and then click the "Choose file" button to select the `caterpillars.csv` file that you downloaded earlier. Once you have selected the file, click "Run" to import the data. The Input, Output and R Code panels are shown below:
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_inputcsv_input_panel.png)
+
+![Output panel](figs/tutorial_2a_inputcsv_output_panel.png)
+
+![R code panel](figs/tutorial_2a_inputcsv_r_panel.png)
+:::
+
+You can see that the data has been imported successfully and is displayed in the Output panel. The R code used to import the data is shown in the R Code panel. You can also see that the data has 2 columns and 60 rows.
+
+# Step 2: Summary statistics
+Whilst not essential, it can be useful to check the summary statistics of the data before proceeding with any analysis, e.g. to detect missing (NA) values etc. Click on the "Summary stats" node to open it and then click "Run" to calculate the summary statistics. The Input, Output and R Code panels are shown below:
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_summary_stats_input_panel.png)
+
+![Output panel](figs/tutorial_2a_summary_stats_output_panel.png)
+
+![R code panel](figs/tutorial_2a_summary_stats_r_code_panel.png)
+:::
+
+Both columns are entirely numeric and there are no missing values. The summary statistics show the minimum, maximum, mean, median, 1st and 3rd quartiles, and standard deviation for each column.
+
+# Step 3: Scatterplot
+
+Click on the "Scatterplot" node. This node creates a scatterplot of the data, ensuring that the y-axis (response) is the growth rate, and the x-axis (explanatory) the tannin concentration. In the figures below we display the input panel, the output panel and the R code panel. This is useful for visualizing the relationship between two continuous variables.
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_scatterplot_input_panel.png)
+
+![Output panel](figs/tutorial_2a_scatterplot_output_panel.png)
+
+![R code panel](figs/tutorial_2a_scatterplot_r_code_panel.png)
+:::
+
+As expected, the scatterplot shows a negative relationship between tannin concentration and caterpillar growth rate. The points are scattered around a downward sloping line, indicating that as tannin concentration increases, growth rate decreases. Also note that the points are fairly evenly distributed along the x-axis, which is important for fitting a linear model. Finally, the negative relationship appears to be roughly linear (straight) with no obvious curvature, therefore a simple linear model should be sufficient.
+
+# Step 4: Linear model
+Click on the "Linear model" node. This node fits a simple linear model to the data, with growth rate as the response and tannin concentration as the explanatory variable. In the figures below we display the input panel, the output panel and the R code panel. The output panel shows the model summary, including the coefficients, R-squared value, and p-values for the intercept and gradient.
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_linear_model_input_panel.png)
+
+![Output panel](figs/tutorial_2a_linear_model_output_panel.png)
+
+![R code panel](figs/tutorial_2a_linear_model_r_code_panel.png)
+:::
+
+Note that the p-values are presented in scientific notation, e.g. 1.23e-04 = 0.000123. The p-value for the gradient is very small (p < 0.001), indicating that there is a statistically significant relationship between tannin concentration and caterpillar growth rate. 
+
+# Step 5: Residuals
+Click on the "Residuals" node. This node extracts the residuals from the fitted linear model and outputs them into a new data.frame. In the figures below we display the input panel, the output panel and the R code panel. The output panel shows the first few rows of the residuals data.frame, which contains the residuals for each observation in the original dataset.
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_residuals_input_panel.png)
+
+![Output panel](figs/tutorial_2a_residuals_output_panel.png)
+
+![R code panel](figs/tutorial_2a_residuals_r_code_panel.png)
+:::
+
+# Step 6: Histogram of residuals
+Click on the "Histogram" node. This node creates a frequency histogram of the residuals to visualize the distribution of errors. In the figures below we display the input panel, the output panel and the R code panel. The output panel shows the histogram of the residuals, which should be approximately normally distributed if the assumptions of the linear model are met.
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_histogram_input_panel.png)
+
+![Output panel](figs/tutorial_2a_histogram_output_panel.png)
+
+![R code panel](figs/tutorial_2a_histogram_r_code_panel.png)
+:::
+
+Ideally the histogram should be bell-shaped and symmetric around zero. If the residuals are not normally distributed, it may indicate that the assumptions of the linear model are not met, and further investigation may be needed. However, with most biological data such as those in this tutorial, it is actually quite challenging to interpret the histogram of residuals, and it is often more useful to use a more formal evaluation of model assumptions, which we will do in the next step.
+
+# Step 7: Model diagnostics
+Click on the "Diagnostics" node. This node creates a series of diagnostic plots to evaluate the assumptions of the linear model. In the figures below we display the input panel, the output panel and the R code panel. The output panel shows the diagnostic plots, which include:
+
+* Residuals vs Fitted - to check for non-linearity and unequal error variance (heteroscedasticity)
+* Normal Q-Q - to check for normality of residuals
+
+This function uses the `DHARMa` package. Below are the Input, Output and R Code panels for the Diagnostics node:
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_diagnostics_input_panel.png)
+
+![Output panel](figs/tutorial_2a_diagnostics_output_panel.png)
+
+![R code panel](figs/tutorial_2a_diagnostics_r_code_panel.png)
+:::
+
+You can see that the QQ plot forms almost a straight line, indicating that the residuals are approximately normally distributed. The residuals vs fitted plot shows no obvious pattern, indicating that the assumptions of linearity and equal error variance are met. Overall, the diagnostic plots suggest that the assumptions of the linear model are met, and the model is appropriate for the data.
+
+# Step 8: Predictions
+It is often useful to use a fitted model to make predictions for new data. Click on the "Predict LM" node. This node uses the fitted linear model to make predictions for new data. Note that there are two input handles for this Rflow node, one for the fitted linear model, and the other for an optional R data.frame. In this example, we are simply going to make a prediction for a single new tannin concentration, at 3.5 mg. In the figures below we display the input panel, the output panel and the R code panel. The output panel shows the predicted growth rates for new tannin concentrations:
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_predict_lm_input_panel.png)
+
+![Output panel](figs/tutorial_2a_predict_lm_output_panel.png)
+
+![R code panel](figs/tutorial_2a_predict_lm_r_code_panel.png)
+:::
+
+# Step 9: Display linear model in the scatterplot
+Now that we know that a simple linear model is appropriate for the data, we can display the fitted line on the scatterplot. To do this, click on the "Scatterplot" node and then click on the "Add fitted line" button in the Output panel and select the `lm` option for linear model. Also tick the checkbox `Show confidence interval`. The fitted line will be added to the scatterplot, showing the relationship between tannin concentration and caterpillar growth rate, along with the 95% confidence interval for the fitted line. The updated Input, Output and R code Panels for the scatterplot are shown below:
+
+::: {layout-ncol=3}
+![Input panel](figs/tutorial_2a_scatterplot_input_panel_with_lm.png)
+
+![Output panel](figs/tutorial_2a_scatterplot_output_panel_with_lm.png)
+
+![R code panel](figs/tutorial_2a_scatterplot_r_code_panel_with_lm.png)
+:::

@@ -14,7 +14,18 @@ tags:
 
 # GLMM
 
-The **GLMM** node fits a generalized linear model using `glmmTMB()` and displays output derived from `summary()`. Running it requires a Standard subscription. The current interface supports fixed-effects models; it does not yet support random effects.
+The **GLMM** node fits a generalized linear model using `glmmTMB()` and displays output derived from `summary()`. Running it requires a Standard subscription. The current interface supports fixed-effects models; it does not yet support random effects but is being enhanced.
+
+# Note
+This documentation for GLMM is still being developed. Standard Rflow users can use the GLMM node to fit:
+
+- GLM
+- GLMM
+- Repeated measures models
+- Zero-inflated models
+- Zero-truncated models
+- Time series models
+- Spatial models
 
 ## What it does
 

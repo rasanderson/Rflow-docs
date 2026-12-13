@@ -41,10 +41,10 @@ Step-by-step tutorials for learning Rflow. ***In development***. More tutorials 
 :::
 
 ::: {.clickable-feature-card}
-<a href="tutorial_2.qmd" class="card-link">
-  <h3>Tutorial 2: Introduction to linear models</h3>
+<a href="tutorial_2a.qmd" class="card-link">
+  <h3>Tutorial 2A: Introduction to linear models</h3>
 
-  This tutorial covers the basics of linear models, including simple and multiple regression. It shows you how to interpret the results of these models and check their validity.
+  Simple linear regression in Rflow: how to fit a model, interpret the coefficients, and assess the model's performance.
 </a>
 ::: 
 
